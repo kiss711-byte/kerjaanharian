@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jadwal Kerjaan DJARUM4D</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 12px;
+  background: #f2f2f2;
+  font-family: Arial, sans-serif;
+  color: #111;
+}
+
+.sheet {
+  max-width: 1100px;
+  margin: auto;
+  background: white;
+  border: 1px solid #222;
+}
+
+h1 {
+  margin: 0;
+  padding: 14px 5px;
+  text-align: center;
+  background: #f4c62d;
+  font-size: 24px;
+  border-bottom: 1px solid #222;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: 13px;
+}
+
+th, td {
+  border: 1px solid #222;
+  padding: 5px;
+  height: 39px;
+}
+
+thead th {
+  background: #ffeb00;
+  text-align: center;
+  font-weight: bold;
+}
+
+.num {
+  width: 6%;
+  text-align: center;
+  background: #d9b5c7;
+}
+
+.task {
+  width: 43%;
+  background: #ff1717;
+  transition: background .2s;
+  overflow-wrap: anywhere;
+}
+
+.task.done {
+  background: #00e51a;
+}
+
+.check {
+  width: 8%;
+  text-align: center;
+  background: #ffeb00;
+}
+
+.notes {
+  width: 34%;
+  padding: 0;
+  text-align: center;
+  background: #ff1717;
+  transition: background .2s;
+}
+
+.notes.done {
+  background: #00e51a;
+}
+
+.notes input {
+  display: block;
+  width: 100%;
+  height: 38px;
+  border: 0;
+  outline: 0;
+  padding: 5px;
+  text-align: center;
+  font: inherit;
+  background: transparent;
+}
+
+.notes input:focus {
+  background: #fffbd6;
+}
+
+input[type="checkbox"] {
+  width: 19px;
+  height: 19px;
+  accent-color: #168b22;
+  cursor: pointer;
+  vertical-align: middle;
+}
+
+/* KOLOM PLUS DAN MINUS */
+
+.action-head {
+  width: 4.5%;
+  background: #bdbdbd;
+  font-size: 11px;
+  padding: 2px;
+}
+
+.action-cell {
+  width: 2.25%;
+  text-align: center;
+  padding: 2px;
+  background: #d9d9d9;
+}
+
+.action-btn {
+  width: 19px;
+  height: 21px;
+  padding: 0;
+  margin: 1px 0;
+  border: 1px solid #888;
+  border-radius: 3px;
+  font-size: 14px;
+  font-weight: bold;
+  line-height: 17px;
+  cursor: pointer;
+}
+
+.add-btn {
+  background: #e5e5e5;
+  color: #222;
+}
+
+.remove-btn {
+  background: #bdbdbd;
+  color: #222;
+}
+
+.add-btn:hover,
+.remove-btn:hover {
+  background: #999;
+  color: white;
+}
+
+.section-gap {
+  height: 12px;
+  background: #eee;
+  border-top: 1px solid #222;
+  border-bottom: 1px solid #222;
+}
+
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 12px;
+  background: #fafafa;
+  border-top: 1px solid #bbb;
+}
+
+.toolbar button {
+  border: 1px solid #777;
+  border-radius: 5px;
+  padding: 8px 12px;
+  background: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.toolbar button:hover {
+  background: #eee;
+}
+
+.status {
+  font-size: 13px;
+  color: #444;
+}
+
+@media(max-width:600px) {
+  body {
+    padding: 5px;
+  }
+
+  table {
+    font-size: 10px;
+  }
+
+  th, td {
+    padding: 3px 2px;
+  }
+
+  h1 {
+    font-size: 19px;
+  }
+
+  .notes input {
+    font-size: 10px;
+  }
+
+  .action-btn {
+    width: 17px;
+    height: 19px;
+    font-size: 12px;
+    line-height: 15px;
+  }
+
+  .action-cell {
+    padding: 1px;
+  }
+}
+
+@media print {
+  body {
+    padding: 0;
+    background: white;
+  }
+
+  .toolbar,
+  .action-head,
+  .action-cell {
+    display: none;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<main class="sheet">
+
+<!-- =========================
+     KERJAAN PAGI
+========================= -->
+
+<h1>KERJAAN PAGI DJARUM4D</h1>
+
+<table class="task-table">
+<thead>
+<tr>
+<th class="num">NO</th>
+<th class="task">KERJAAN LIST</th>
+<th class="check">CEK</th>
+<th class="notes">NOTES</th>
+<th class="action-head">+</th>
+<th class="action-head">−</th>
+</tr>
+</thead>
+
+<tbody>
+<tr><td class="num">1</td><td class="task">ISI LAPORAN 0:0</td><td class="check"><input type="checkbox"></td><td class="notes"><input></td></tr>
+<tr><td class="num">2</td><td class="task">CEK CATATAN LOG</td><td class="check"><input type="checkbox"></td><td class="notes"><input></td></tr>
+<tr><td class="num">3</td><td class="task">LAPOR PULSA + JUAL PULSA</td><td class="check"><input type="checkbox"></td><td class="notes"><input></td></tr>
+<tr><td class="num">4</td><td class="task">BUAT KEMENANGAN 1 + RTP 3</td><td class="check"><input type="checkbox"></td><td class="notes"><input></td></tr>
+<tr><td class="num">5</td><td class="task">CEK INBOX DAN COMENT YANG ADA DI SOSMED</td><td class="check"><input type="checkbox"></td><td class="notes"><input></td></tr>
+<tr><td class="num">6</td><td class="task">CEK MEMBER YANG ISI FORM KOSONG</td><td class="check"><input type="checkbox"></td><td class="notes"><input></td></tr>
+<tr><td class="num">7</td><td class="task">CEK WEB &amp; STATUS BANK</td><td class="check"><input type="checkbox"></td><td class="notes"><input></td></tr>
+<tr><td class="num">8</td><td class="task">CEK ULANG REKAPAN JAM 13.00</td><td class="check"><input type="checkbox"></td><td class="notes"><input></td></tr>
+</tbody>
+</table>
+
+<div class="section-gap"></div>
+
+<!-- =========================
+     KERJAAN SORE
+========================= -->
+
+<h1>KERJAAN SORE DJARUM4D</h1>
+
+<table class="task-table">
+<thead>
+<tr>
+<th class="num">NO</th>
+<th class="task">KERJAAN LIST</th>
+<th class="check">CEK</th>
+<th class="notes">NOTES</th>
+<th class="action-head">+</th>
+<th class="action-head">−</th>
+</tr>
+</thead>
+
+<tbody>
+<tr><td class="num">1</td><td class="task">ISI LAPORAN 0:0</td><td class="check"><input type="checkbox"></td><td class="notes"><input></td></tr>
+<tr><td class="num">2</td><td class="task">BUAT ARTIKEL</td><td class="check"><input type="checkbox"></td><td class="notes"><input></td></tr>
+<tr><td class="num">3</td><td class="task">CEK CATATAN LOG</td><td class="check"><input type="checkbox"></td><td class="notes"><input></td></tr>
+<tr><td class="num">4</td><td class="task">CEK INBOX DAN COMENT YANG ADA DI SOSMED</td><td class="check"><input type="checkbox"></td><td class="notes"><input></td></tr>
+<tr><td class="num">5</td><td class="task">CEK MEMBER YANG ISI FORM KOSONG</td><td class="check"><input type="checkbox"></td><td class="notes"><input></td></tr>
+<tr><td class="num">6</td><td class="task">CEK WEB &amp; STATUS BANK</td><td class="check"><input type="checkbox"></td><td class="notes"><input></td></tr>
+</tbody>
+</table>
+
+<div class="section-gap"></div>
+
+<!-- =========================
+     KERJAAN MALAM
+========================= -->
+
+<h1>KERJAAN MALAM DJARUM4D</h1>
+
+<table class="task-table">
+<thead>
+<tr>
+<th class="num">NO</th>
+<th class="task">KERJAAN LIST</th>
+<th class="check">CEK</th>
+<th class="notes">NOTES</th>
+<th class="action-head">+</th>
+<th class="action-head">−</th>
+</tr>
+</thead>
+
+<tbody>
+<tr><td class="num">1</td><td class="task">ISI LAPORAN 0:0</td><td class="check"><input type="checkbox"></td><td class="notes"><input></td></tr>
+<tr><td class="num">2</td><td class="task">CEK GG SEMALAM</td><td class="check"><input type="checkbox"></td><td class="notes"><input></td></tr>
+<tr><td class="num">3</td><td class="task">CEK G LOMPAT</td><td class="check"><input type="checkbox"></td><td class="notes"><input></td></tr>
+<tr><td class="num">4</td><td class="task">CEK &amp; CANCEL DANA PENDINGAN</td><td class="check"><input type="checkbox"></td><td class="notes"><input></td></tr>
+<tr><td class="num">5</td><td class="task">CEK WEB &amp; STATUS BANK</td><td class="check"><input type="checkbox"></td><td class="notes"><input></td></tr>
+<tr><td class="num">6</td><td class="task">BUAT KEMENANGAN 1</td><td class="check"><input type="checkbox"></td><td class="notes"><input></td></tr>
+<tr><td class="num">7</td><td class="task">CEK LOCK N LOCK 2 HARI</td><td class="check"><input type="checkbox"></td><td class="notes"><input></td></tr>
+<tr><td class="num">8</td><td class="task">CEK CATATAN LOG</td><td class="check"><input type="checkbox"></td><td class="notes"><input></td></tr>
+<tr><td class="num">9</td><td class="task">CEK FRAUD POKER</td><td class="check"><input type="checkbox"></td><td class="notes"><input></td></tr>
+<tr><td class="num">10</td><td class="task">MINTA KASIR CEK MASA AKTIF PULSA DAN BATERAI</td><td class="check"><input type="checkbox"></td><td class="notes"><input></td></tr>
+<tr><td class="num">11</td><td class="task">CEK MEMBER YANG ISI FORM KOSONG</td><td class="check"><input type="checkbox"></td><td class="notes"><input></td></tr>
+<tr><td class="num">12</td><td class="task">PINDAH DANA KAS KE ADMIN</td><td class="check"><input type="checkbox"></td><td class="notes"><input></td></tr>
+<tr><td class="num">13</td><td class="task">BUAT REKAPAN</td><td class="check"><input type="checkbox"></td><td class="notes"><input></td></tr>
+<tr><td class="num">14</td><td class="task">BUAT SERAH TERIMA</td><td class="check"><input type="checkbox"></td><td class="notes"><input></td></tr>
+<tr><td class="num">15</td><td class="task">LINK AKTIF SITUS + Link Contact Situs / Crosscheck</td><td class="check"><input type="checkbox"></td><td class="notes"><input></td></tr>
+<tr><td class="num">16</td><td class="task">BUAT ARTIKEL</td><td class="check"><input type="checkbox"></td><td class="notes"><input></td></tr>
+</tbody>
+</table>
+
+<!-- =========================
+     PROGRESS
+========================= -->
+
+<div class="toolbar">
+<span class="status" id="progress">
+0 dari 30 pekerjaan selesai
+</span>
+
+<div>
+<button type="button" id="reset">
+RESET CENTANG
+</button>
+
+<button type="button" onclick="window.print()">
+CETAK
+</button>
+</div>
+</div>
+
+</main>
+
+<script>
+
+const tables = document.querySelectorAll('.task-table');
+
+function update() {
+  let count = 0;
+  let total = 0;
+
+  document.querySelectorAll('.task-table tbody tr')
+    .forEach(row => {
+      const checkbox = row.querySelector(
+        'input[type="checkbox"]'
+      );
+
+      if (!checkbox) return;
+
+      total++;
+
+      const checked = checkbox.checked;
+
+      row.querySelector('.task')
+        .classList.toggle('done', checked);
+
+      row.querySelector('.notes')
+        .classList.toggle('done', checked);
+
+      if (checked) count++;
+    });
+
+  document.getElementById('progress').textContent =
+    `${count} dari ${total} pekerjaan selesai`;
+}
+
+function renumber(table) {
+  table.querySelectorAll('tbody tr').forEach((row, index) => {
+    row.querySelector('.num').textContent = index + 1;
+  });
+}
+
+function createRow() {
+  const row = document.createElement('tr');
+
+  row.innerHTML = `
+    <td class="num"></td>
+    <td class="task" contenteditable="true"></td>
+    <td class="check">
+      <input type="checkbox">
+    </td>
+    <td class="notes">
+      <input type="text">
+    </td>
+    <td class="action-cell">
+      <button class="action-btn add-btn" type="button">+</button>
+    </td>
+    <td class="action-cell">
+      <button class="action-btn remove-btn" type="button">−</button>
+    </td>
+  `;
+
+  return row;
+}
+
+function setupTable(table) {
+  const tbody = table.querySelector('tbody');
+
+  tbody.querySelectorAll('tr').forEach(row => {
+    const plus = document.createElement('td');
+    plus.className = 'action-cell';
+    plus.innerHTML =
+      '<button class="action-btn add-btn" type="button">+</button>';
+
+    const minus = document.createElement('td');
+    minus.className = 'action-cell';
+    minus.innerHTML =
+      '<button class="action-btn remove-btn" type="button">−</button>';
+
+    row.appendChild(plus);
+    row.appendChild(minus);
+  });
+
+  tbody.addEventListener('click', event => {
+    const addButton = event.target.closest('.add-btn');
+    const removeButton = event.target.closest('.remove-btn');
+
+    if (addButton) {
+      const currentRow = addButton.closest('tr');
+      const newRow = createRow();
+
+      currentRow.after(newRow);
+
+      renumber(table);
+      update();
+
+      newRow.querySelector('.task').focus();
+    }
+
+    if (removeButton) {
+      const currentRow = removeButton.closest('tr');
+
+      if (tbody.rows.length <= 1) {
+        alert('Minimal harus ada satu baris pekerjaan.');
+        return;
+      }
+
+      if (confirm('Hapus baris pekerjaan ini?')) {
+        currentRow.remove();
+
+        renumber(table);
+        update();
+      }
+    }
+  });
+
+  tbody.addEventListener('change', event => {
+    if (event.target.matches('input[type="checkbox"]')) {
+      update();
+    }
+  });
+
+  renumber(table);
+}
+
+tables.forEach(setupTable);
+
+document.getElementById('reset')
+  .addEventListener('click', () => {
+    document.querySelectorAll(
+      '.task-table input[type="checkbox"]'
+    ).forEach(checkbox => {
+      checkbox.checked = false;
+    });
+
+    document.querySelectorAll('.task-table .task')
+      .forEach(task => task.classList.remove('done'));
+
+    document.querySelectorAll('.task-table .notes')
+      .forEach(notes => notes.classList.remove('done'));
+
+    update();
+  });
+
+update();
+
+</script>
+
+</body>
+</html>
